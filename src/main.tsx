@@ -1,12 +1,12 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { HashRouter, NavLink, Link, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
-import { Sun, Moon, Menu, X, Download, Box, Search } from "lucide-react";
+import { Sun, Moon, Menu, X, Download, Search } from "lucide-react";
 import Markdown from "react-markdown";
 import { data, notes } from "./data/site.json";
 import "./styles.css";
-const Scene = lazy(() => import("./components/Scene"));
+import Home from "./components/Home";
 const posts = import.meta.glob("./content/*.md", {
   query: "?raw",
   import: "default",
@@ -100,66 +100,6 @@ function Cards({
     </>
   );
 }
-function Home({ dark }: { dark: boolean }) {
-  const [live, set] = useState(false);
-  return (
-    <>
-      <section className="hero">
-        <div>
-          <small>Maharashtra, India</small>
-          <h1>
-            Hi, I’m
-            <br />
-            Mahesh <em>Mohite.</em>
-          </h1>
-          <div className="role">NetSuite Developer & Software Engineer</div>
-          <p>
-            I build integrations that keep business systems in sync. Right now,
-            I’m exploring how AI can help developers work with NetSuite.
-          </p>
-          <div className="row">
-            <Link className="pill solid" to="/projects">
-              View projects　↗
-            </Link>
-            <Link className="pill" to="/resume">
-              Résumé　→
-            </Link>
-          </div>
-        </div>
-        <div className="relative">
-          <div className="art">
-            {live ? (
-              <Suspense fallback={<p>Loading workspace…</p>}>
-                <Scene dark={dark} />
-              </Suspense>
-            ) : (
-              <img
-                src={dark ? "night.png" : "day.png"}
-                alt="Mahesh waving from a walnut desk with a chess knight and journal"
-              />
-            )}
-          </div>
-          <button className="switch" onClick={() => set(!live)}>
-            <Box size={16} />
-            {live ? "Back to portrait" : "Explore in 3D"}
-          </button>
-        </div>
-      </section>
-      <div className="band">
-        <section>
-          <small>Project highlights</small>
-          <h2>
-            Selected <em style={{ color: "#edb786" }}>work.</em>
-          </h2>
-          <Cards name="Projects" featured />
-          <Link className="pill" to="/projects">
-            All projects →
-          </Link>
-        </section>
-      </div>
-    </>
-  );
-}
 function Page({ name, id }: { name: keyof typeof data; id?: string }) {
   const a = data[name];
   if (!a)
@@ -247,7 +187,7 @@ function App() {
     document.title = (name || "404") + " · Mahesh Mohite";
   }, [pathname]);
   return (
-    <main className={dark ? "dark" : ""}>
+    <main className={(dark ? "dark " : "") + (name === "Home" ? "front" : "")}>
       <header>
         <Link id="brand" to="/" aria-label="Mahesh Mohite home">
           MM<span>.</span>
@@ -290,7 +230,20 @@ function App() {
         )}
       </motion.div>
       <footer>
-        Mahesh Mohite · Maharashtra, India<Link to="/contact">Contact ↗</Link>
+        Mahesh Mohite · Maharashtra, India
+        {name === "Home" && (
+          <button
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: reduce ? "instant" : "smooth",
+              })
+            }
+          >
+            Back to top ↑
+          </button>
+        )}
+        <Link to="/contact">Contact ↗</Link>
       </footer>
     </main>
   );

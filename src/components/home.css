@@ -1,0 +1,320 @@
+.front nav a.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 2em;
+  padding-inline: 16px;
+  text-decoration: none;
+}
+.front #theme {
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.front footer {
+  padding-block: 30px;
+}
+.front footer button {
+  margin-left: auto;
+}
+.folio small,
+.folio a.pill,
+.folio .spread a,
+.folio .read,
+.folio .note,
+.folio h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.folio a.pill svg,
+.folio .read svg,
+.folio .spread svg {
+  width: 18px;
+}
+.folio .hero {
+  padding-block: clamp(36px, 4vw, 72px);
+  gap: 3%;
+  grid-template-columns: 1.1fr 1fr;
+}
+.folio .intro > * {
+  animation: rise 0.65s backwards;
+}
+.folio .intro h1 {
+  animation-delay: 0.1s;
+  font-size: clamp(48px, 6.35cqw, 93px);
+}
+.folio .intro .role {
+  animation-delay: 0.2s;
+}
+.folio .intro p {
+  animation-delay: 0.28s;
+  max-width: 49ch;
+}
+.folio .intro .row {
+  animation-delay: 0.35s;
+}
+.folio .studio {
+  position: relative;
+  isolation: isolate;
+}
+.folio .switch {
+  bottom: 1%;
+  right: 1%;
+}
+.folio .switch.left-0 {
+  right: auto;
+  left: 6%;
+  bottom: 6%;
+}
+.floatCode,
+.floatData {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: var(--bg);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  box-shadow: 0 9px 26px #6d370f22;
+  animation: drift 4s ease-in-out infinite;
+}
+.floatCode {
+  left: -3%;
+  top: 23%;
+}
+.floatData {
+  right: 1%;
+  top: 27%;
+  animation-delay: -2s;
+}
+.floatCode:hover,
+.floatData:hover {
+  color: var(--bg);
+  background: var(--accent);
+}
+@keyframes drift {
+  50% {
+    transform: translateY(-9px) rotate(7deg);
+  }
+}
+.figures {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  padding-block: 32px;
+}
+.figures a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.figures a + a {
+  border-left: 1px solid var(--line);
+}
+.figures span {
+  font: italic clamp(35px, 3.6vw, 54px) Georgia;
+  color: var(--accent);
+}
+.folio .band {
+  padding-block: clamp(44px, 6vw, 90px);
+}
+.folio .band em {
+  color: #edb786;
+}
+.folio .spread {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3%;
+  margin-top: 26px;
+}
+.folio .tile {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: #fff1df;
+}
+.diagram {
+  height: clamp(145px, 13vw, 210px);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  background:
+    radial-gradient(#38231922 1px, transparent 1.5px) 0 0/15px 15px,
+    var(--paper);
+  color: #432c21;
+}
+.tone0 {
+  --paper: #ecc29c;
+}
+.tone1 {
+  --paper: #c2cebb;
+}
+.tone2 {
+  --paper: #d7c6e1;
+}
+.diagram svg {
+  width: 18%;
+  height: auto;
+  background: #fff9ec;
+  border-radius: 25%;
+  padding: 4%;
+  box-shadow: 0 7px 0 #39251121;
+  transition: transform 0.35s;
+}
+.diagram svg:nth-of-type(2) {
+  width: 14%;
+  padding: 3%;
+  border-radius: 100%;
+  background: #34261e;
+  color: var(--paper);
+}
+.diagram span {
+  width: 12%;
+  border-top: 2px dashed currentColor;
+}
+.tile:hover .diagram svg {
+  transform: translateY(-6px);
+}
+.tile:hover h3 {
+  color: #edb786;
+}
+.tile h3,
+.note {
+  justify-content: space-between;
+}
+.tile h3 {
+  margin: 12px 0 0;
+}
+.tile p {
+  font-size: 16px;
+}
+.stack {
+  margin-top: auto;
+  border-top: 1px solid #ffffff30;
+  padding-top: 16px;
+  font-size: 14px;
+  color: #edcaa8;
+}
+.deskNotes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  padding-block: 7%;
+}
+.learning {
+  padding: clamp(22px, 3vw, 50px);
+  background: #bc80501a;
+  border-radius: 20px;
+}
+.folio .note {
+  border-bottom: 1px solid var(--line);
+  padding-block: 21px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.note strong {
+  display: block;
+  color: var(--ink);
+  font: normal clamp(22px, 2vw, 32px) Georgia;
+  margin-top: 5px;
+  letter-spacing: -0.035em;
+}
+@container (max-width:970px) {
+  .folio .hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .folio .intro h1 {
+    font-size: clamp(40px, 11.5cqw, 78px);
+  }
+  .folio .intro p {
+    max-width: 62ch;
+  }
+  .studio {
+    width: min(100%, 440px);
+    margin: auto;
+  }
+  .folio .art {
+    max-width: none;
+  }
+  .figures a {
+    flex-direction: column;
+    gap: 3px;
+    text-align: center;
+    font-size: 13px;
+  }
+  .tiles,
+  .deskNotes {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .diagram {
+    height: 190px;
+  }
+  .diagram svg {
+    max-width: 78px;
+    padding: min(4%, 18px);
+  }
+  .diagram svg:nth-of-type(2) {
+    max-width: 62px;
+    padding: min(3%, 13px);
+  }
+}
+@container (max-width:560px) {
+  .figures {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 20px;
+  }
+  .figures a:nth-child(3) {
+    border: none;
+  }
+  .folio .row {
+    gap: 8px;
+  }
+  .folio a.pill {
+    padding: 12px;
+    font-size: 14px;
+    gap: 5px;
+  }
+  .folio .intro p {
+    font-size: 16px;
+  }
+  .folio .hero {
+    padding-top: 30px;
+  }
+  .floatCode,
+  .floatData {
+    width: 37px;
+    height: 37px;
+  }
+  .deskNotes {
+    padding-block: 42px;
+  }
+  .front footer {
+    font-size: 13px;
+    gap: 14px;
+  }
+  .front footer button {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -40,8 +40,12 @@ function Model({ wave }: { wave: number }) {
       last.current = wave;
       start.current = t;
     }
+    if (reduce) {
+      arm.current.rotation.z = wave % 2 ? 0.58 : 0.18;
+      return;
+    }
     world.current.rotation.y +=
-      (pointer.x * 0.66 - world.current.rotation.y) * 0.07;
+      (pointer.x * 0.47 - world.current.rotation.y) * 0.07;
     head.current.rotation.y = -pointer.x * 0.32;
     head.current.rotation.x = -pointer.y * 0.22;
     if (!reduce) {
@@ -62,6 +66,27 @@ function Model({ wave }: { wave: number }) {
       <Part box p={[0, -0.25, -0.6]} s={[1.6, 2, 0.22]} c="#573729" />
       <Part p={[0, -0.43, 0]} s={[1.58, 1.92, 0.95]} c={suit} />
       <Part p={[0, 0, 0.39]} s={[0.48, 1, 0.2]} c="ivory" />
+
+      {/* Collar, lapels and buttons */}
+      {[-1, 1].map((k) => (
+        <group key={k}>
+          <Part
+            box
+            p={[k * 0.26, -0.27, 0.45]}
+            s={[0.17, 0.68, 0.05]}
+            r={[0, 0, -k * 0.43]}
+            c="#af7748"
+          />
+          <Part
+            box
+            p={[k * 0.13, -0.09, 0.5]}
+            s={[0.13, 0.3, 0.04]}
+            r={[0, 0, -k * 0.49]}
+            c="#fff0d2"
+          />
+        </group>
+      ))}
+      <Part p={[0, -0.36, 0.5]} s={[0.06, 0.06, 0.05]} c="#995a32" />
       <group ref={head} position={[0, 0.8, 0]}>
         <Part p={[0, 0, 0]} s={[1.94, 1.96, 1.73]} c={skin} />
         <Part p={[0, 0.5, -0.14]} s={[2, 1.23, 1.74]} c={hair} />
@@ -131,6 +156,51 @@ function Model({ wave }: { wave: number }) {
         c="#9d9b9a"
       />
       <Part p={[0.48, -0.24, 1.17]} s={[0.19, 0.19, 0.05]} c="white" />
+
+      {/* Coffee, notebook, and brass task lamp */}
+      <mesh position={[-0.9, -0.227, 0.88]}>
+        <cylinderGeometry args={[0.157, 0.157, 0.01, 32]} />
+        <meshStandardMaterial color="#38190c" />
+      </mesh>
+      <mesh position={[-1.07, -0.44, 0.88]}>
+        <torusGeometry args={[0.105, 0.029, 12, 30]} />
+        <meshStandardMaterial color="ivory" />
+      </mesh>
+      <group position={[-0.49, -0.58, 0.98]} rotation={[0, -0.22, 0]}>
+        <Part box p={[0, 0, 0]} s={[0.39, 0.078, 0.5]} c="#753520" />
+        <Part box p={[0, 0, 0.01]} s={[0.37, 0.045, 0.51]} c="#ffead4" />
+      </group>
+      <group position={[1.42, -0.62, 0.47]}>
+        <Part p={[0, 0, 0]} s={[0.4, 0.12, 0.4]} c="#af7229" />
+        <Part p={[0, 0.62, 0]} s={[0.07, 1.3, 0.07]} c="#bd822f" />
+        <Part p={[-0.12, 1.24, 0]} s={[0.44, 0.07, 0.07]} c="#bd822f" />
+        <mesh position={[-0.29, 1.11, 0]} rotation={[0, 0, -0.26]}>
+          <cylinderGeometry args={[0.105, 0.29, 0.3, 28]} />
+          <meshStandardMaterial color="#c58945" metalness={0.5} />
+        </mesh>
+        <Part p={[-0.33, 0.98, 0]} s={[0.32, 0.14, 0.32]} c="#fff0ae" />
+        <pointLight
+          position={[-0.35, 0.83, 0.16]}
+          intensity={1.1}
+          color="#ffe1a4"
+          distance={2.3}
+        />
+      </group>
+      <group position={[-1.5, -0.6, 0.55]}>
+        <mesh position={[0, 0.1, 0]}>
+          <cylinderGeometry args={[0.14, 0.1, 0.25, 20]} />
+          <meshStandardMaterial color="#d88957" />
+        </mesh>
+        {[-1, 0, 1].map((i) => (
+          <Part
+            key={i}
+            p={[i * 0.1, 0.32, 0.07]}
+            s={[0.11, 0.34, 0.13]}
+            c="#667641"
+            r={[0, 0, -i * 0.65]}
+          />
+        ))}
+      </group>
       <mesh position={[-0.9, -0.43, 0.88]}>
         <cylinderGeometry args={[0.18, 0.15, 0.4, 32]} />
         <meshStandardMaterial color="#fff0d3" />
@@ -140,7 +210,10 @@ function Model({ wave }: { wave: number }) {
 }
 export default function Scene({ dark }: { dark: boolean }) {
   const [wave, set] = useState(0);
-  if (!document.createElement("canvas").getContext("webgl2"))
+  const [supported] = useState(
+    () => !!document.createElement("canvas").getContext("webgl2"),
+  );
+  if (!supported)
     return (
       <img
         src={dark ? "night.png" : "day.png"}
@@ -149,7 +222,7 @@ export default function Scene({ dark }: { dark: boolean }) {
     );
   return (
     <div className="h-full w-full">
-      <Canvas dpr={[1, 1.6]} camera={{ position: [0, 1.2, 7], fov: 36 }}>
+      <Canvas dpr={[1, 1.6]} camera={{ position: [0, 1.2, 7], fov: 39 }}>
         <ambientLight intensity={dark ? 0.85 : 1.6} />
         <directionalLight
           position={[3, 5, 4]}
