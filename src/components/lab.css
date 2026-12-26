@@ -1,0 +1,340 @@
+.labPage {
+  padding-block: clamp(34px, 5vw, 78px);
+}
+.labHero,
+.experiment,
+.shelves,
+.applied > div {
+  display: grid;
+  gap: 6%;
+  grid-template-columns: 1.22fr 1fr;
+  align-items: center;
+}
+.labPage small,
+.labPage .read,
+.focusNote span,
+.labTitle label,
+.tracks button,
+.shelfHead,
+.lessons a,
+.labTitle,
+.applied span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.labHero h1 {
+  font-size: clamp(48px, 6.4cqw, 94px);
+  margin: 16px 0;
+}
+.labPage .read {
+  width: fit-content;
+  margin-top: 22px;
+}
+.labPage .focusNote {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 50px);
+  background: radial-gradient(
+    circle at 88% 35%,
+    #885432,
+    #432e21 46%,
+    #31231b 85%
+  );
+  border-radius: 24px;
+  color: #fff3df;
+  text-decoration: none;
+}
+.focusNote small,
+.focusNote span {
+  color: #ffce96;
+}
+.focusNote small {
+  font-size: 11px;
+  letter-spacing: 1.3px;
+}
+.focusNote h2 {
+  font-size: clamp(30px, 3.2cqw, 54px);
+  max-width: 65%;
+  line-height: 1.09;
+  margin: 19px 0 30px;
+}
+.focusNote:hover span {
+  text-decoration: underline;
+}
+.orbit {
+  position: absolute;
+  width: 52%;
+  aspect-ratio: 1;
+  right: -9%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  z-index: -1;
+}
+.orbit i,
+.orbit svg {
+  position: absolute;
+}
+.orbit i {
+  inset: 0;
+  border: 1px dashed #ffd19870;
+  border-radius: 50%;
+  animation: labSpin 75s linear infinite;
+}
+.orbit i + i {
+  inset: 17%;
+  border-style: solid;
+}
+.orbit svg {
+  background: #56341c;
+  border: 1px solid #ffc38988;
+  color: #ffe3b7;
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 13px;
+  width: 9%;
+  height: auto;
+}
+.orbit svg:nth-of-type(1) {
+  left: 1%;
+  top: 17%;
+  transform: rotate(-12deg);
+}
+.orbit svg:nth-of-type(2) {
+  left: 4%;
+  bottom: 14%;
+  transform: rotate(10deg);
+}
+.orbit svg:nth-of-type(3) {
+  right: 21%;
+  top: -2%;
+}
+.orbit svg:last-child {
+  width: 17%;
+  padding: 5%;
+  border-radius: 32%;
+  background: #ffda9b;
+  color: #6a3518;
+  box-shadow: 0 0 38px #ffa54f70;
+  transition: transform 0.35s;
+}
+.focusNote:hover svg:last-child {
+  transform: rotate(12deg) scale(1.08);
+}
+@keyframes labSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.labTitle,
+.shelfHead,
+.applied span {
+  justify-content: space-between;
+}
+.labTitle {
+  border-top: 1px solid var(--line);
+  margin: 5% 0 26px;
+  padding-top: 4%;
+  flex-wrap: wrap;
+}
+.labTitle h2,
+.applied h2 {
+  margin: 10px 0 0;
+}
+.labTitle label {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 0 18px;
+  color: var(--muted);
+}
+.labTitle label:focus-within {
+  outline: 2px solid var(--accent);
+}
+.labTitle input {
+  border: 0;
+  padding: 13px 0;
+  outline: 0;
+  min-width: 0;
+  color: var(--ink);
+  background: transparent;
+}
+.labTitle input::placeholder {
+  color: var(--muted);
+}
+.shelves {
+  grid-template-columns: 34% 1fr;
+  align-items: start;
+}
+.tracks {
+  display: grid;
+  gap: 8px;
+}
+.tracks button {
+  border: 1px solid var(--line);
+  padding: 15px 18px;
+  text-align: left;
+  border-radius: 14px;
+  font-weight: 600;
+}
+.tracks span {
+  margin-left: auto;
+  opacity: 0.8;
+}
+.tracks button[aria-pressed="true"],
+.protocol button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.shelfHead {
+  font-size: 20px;
+  margin-bottom: 8px;
+  min-height: 38px;
+}
+.shelfHead button {
+  color: var(--accent);
+  font-size: 15px;
+}
+.lessons a {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  gap: 22px;
+}
+.lessons a svg {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.lessons small {
+  font-size: 11px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.experiment {
+  margin-block: 6%;
+  background: #b27a4515;
+  border-radius: 22px;
+  padding: 4%;
+  grid-template-columns: 1fr 1fr;
+}
+.protocol {
+  background: var(--bg);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+}
+.protocol > div {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.protocol button {
+  font-size: 14px;
+  border-radius: 20px;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+}
+.protocol p {
+  margin: 18px 0 0;
+  font-size: 16px;
+  min-height: 8em;
+}
+.applied > div {
+  margin-top: 30px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.applied a {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  color: var(--muted);
+}
+.applied span {
+  font: normal clamp(24px, 2vw, 30px) Georgia;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+@container (max-width:940px) {
+  .labHero,
+  .experiment,
+  .shelves,
+  .applied > div {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .tracks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .labTitle {
+    margin-top: 40px;
+    padding-top: 34px;
+    gap: 20px;
+  }
+  .focusNote h2 {
+    max-width: 56%;
+  }
+  .orbit {
+    max-width: 276px;
+    right: -2%;
+  }
+  .experiment {
+    padding: 24px;
+    margin-block: 46px;
+  }
+  .protocol p {
+    min-height: 0;
+  }
+}
+@container (max-width:560px) {
+  .tracks button {
+    font-size: 13px;
+    gap: 5px;
+    padding: 11px 9px;
+    line-height: 1.3;
+  }
+  .tracks svg {
+    display: none;
+  }
+  .labTitle label,
+  .labTitle input {
+    width: 100%;
+  }
+  .lessons a {
+    font-size: 15px;
+    gap: 10px;
+  }
+  .shelfHead {
+    font-size: 18px;
+  }
+  .orbit {
+    right: -12%;
+    width: 54%;
+    top: 57%;
+  }
+  .focusNote h2 {
+    font-size: clamp(25px, 7.2cqw, 33px);
+  }
+  .focusNote small {
+    font-size: 10px;
+    letter-spacing: 0.7px;
+  }
+  .protocol {
+    padding: 14px;
+  }
+  .protocol button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .experiment {
+    padding: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .labPage * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

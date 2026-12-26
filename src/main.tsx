@@ -6,6 +6,7 @@ import { Sun, Moon, Menu, X, Download, Search } from "lucide-react";
 import Markdown from "react-markdown";
 import { data } from "./data/site.json";
 import "./styles.css";
+import Lab from "./components/Lab";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Experience from "./components/Experience";
@@ -122,14 +123,7 @@ function Page({ name, id }: { name: keyof typeof data; id?: string }) {
           </Link>
         </div>
       )}
-      {name === "NetSuite & AI" && (
-        <a
-          className="read"
-          href="https://github.com/ManojMohite2002/NetSuite-Learning"
-        >
-          Browse 35 lessons ↗
-        </a>
-      )}
+
       <Cards name={name} />
     </section>
   );
@@ -193,6 +187,8 @@ function App() {
           <Skills />
         ) : name === "Projects" ? (
           <Projects id={id} />
+        ) : name === "NetSuite & AI" ? (
+          <Lab />
         ) : (
           <Page name={name as keyof typeof data} id={id} />
         )}
