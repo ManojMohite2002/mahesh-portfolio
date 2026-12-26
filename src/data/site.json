@@ -1,0 +1,238 @@
+{
+  "data": {
+    "About": [
+      "Beyond the desk",
+      "I started in Java development and found my way to NetSuite through hands-on work with business systems.",
+      [
+        "My path",
+        "From Java to ERP",
+        "I found my interest in software while working on real applications. Building a daily employee sync got me thinking about what happens when a business depends on code every morning."
+      ],
+      [
+        "Education",
+        "Computer Science",
+        "B.Tech · Dr. D. Y. Patil College of Engineering, Kolhapur · 2024"
+      ],
+      [
+        "Research",
+        "Travel Advisor Using Web Technology",
+        "Co-author · The Indian Journal of Technical Education · January 2024 · pp. 315–320"
+      ],
+      [
+        "Outside work",
+        "Chess, cricket & long hikes",
+        "I read, keep a journal and enjoy exploring new places."
+      ],
+      [
+        "Personal growth",
+        "A daily practice",
+        "Journaling helps me track what I’m learning. Away from my desk, I play cricket and chess, read and explore new places on foot."
+      ],
+      [
+        "Certifications",
+        "Java & data structures",
+        "Java Full Stack Development · QSpiders. Data Structures and OOP · APTTECH."
+      ]
+    ],
+    "Experience": [
+      "My career so far",
+      "From Java web applications to enterprise integrations.",
+      [
+        "Oct 2025 — Present",
+        "Junior Software Engineer",
+        "Saturo Technology · NetSuite automation, integrations and production support."
+      ],
+      [
+        "Jul — Oct 2025",
+        "NetSuite Intern",
+        "Saturo Technology · Built a Slack notification proof of concept."
+      ],
+      [
+        "Jan — Apr 2025",
+        "Java Full Stack Intern",
+        "EduCloud · Worked on an education platform and backend APIs."
+      ]
+    ],
+    "Skills": [
+      "Tools I use",
+      "A few examples of where I’ve applied each skill.",
+      [
+        "ERP",
+        "SuiteScript 2.1",
+        "Map/Reduce, Suitelets, saved searches and SuiteFlow for NetSuite workflows."
+      ],
+      [
+        "Integrations",
+        "REST APIs",
+        "Employee data synchronization and Slack notifications."
+      ],
+      [
+        "Web development",
+        "Java & JavaScript",
+        "Spring MVC for employee records and React for location-based travel search."
+      ],
+      [
+        "Data",
+        "Databases & caching",
+        "PostgreSQL, Oracle, DynamoDB and Redis. In NetSuite I use N/cache to reuse lookup results."
+      ],
+      [
+        "Backend",
+        "Spring & Hibernate",
+        "Java, Spring Boot, Spring MVC, Hibernate, JSP and REST services."
+      ],
+      [
+        "Tools",
+        "Development workflow",
+        "GitHub, Postman, IntelliJ IDEA, Eclipse and VS Code."
+      ]
+    ],
+    "Projects": [
+      "Selected work",
+      "Production engineering, prototypes and academic work.",
+      [
+        "01 / Production",
+        "Employee data sync",
+        "A daily Map/Reduce process keeps NetSuite employee records in sync with an HR system."
+      ],
+      [
+        "02 / Prototype",
+        "NetSuite to Slack",
+        "A RESTlet integration sends record updates to a Slack channel."
+      ],
+      [
+        "03 / Research",
+        "Travel Advisor",
+        "An interactive map brings nearby places and weather forecasts into a single travel search."
+      ],
+      [
+        "04 / Finance",
+        "Advance ledger",
+        "A FIFO allocation method tracks how employee advances are applied to transactions."
+      ],
+      [
+        "05 / Java",
+        "Employee management",
+        "A Spring MVC application with separate employee and administrator models."
+      ],
+      [
+        "06 / React",
+        "Expense tracker",
+        "A component-based interface for adding expenses and exploring sample spending data."
+      ]
+    ],
+    "NetSuite & AI": [
+      "Inside the lab",
+      "My learning journal spans 35 lessons across six tracks. Here’s how I’m connecting ERP development with AI.",
+      [
+        "Applied",
+        "SuiteScript",
+        "Splitting large data operations into manageable batches."
+      ],
+      [
+        "Exploring",
+        "SuiteCloud Developer Assistant",
+        "Learning how AI can support everyday NetSuite development."
+      ],
+      [
+        "Experiment idea",
+        "Script error summaries",
+        "Can an assistant explain a sample script failure and suggest what to check first?"
+      ]
+    ],
+    "Journal": [
+      "Field notes",
+      "Notes on enterprise software, AI and life outside work.",
+      [
+        "Engineering · 1 min read",
+        "From Java to SuiteScript",
+        "What changed when I started building inside an ERP."
+      ],
+      [
+        "AI · Learning notes",
+        "Learning SuiteCloud",
+        "Questions I’m exploring as I try AI-assisted development."
+      ],
+      [
+        "Life · Personal notes",
+        "A notebook after work",
+        "How I use journaling to reflect on the day."
+      ]
+    ],
+    "Résumé": [
+      "Mahesh Mohite",
+      "NetSuite Developer & Software Engineer · Maharashtra, India",
+      [
+        "Experience",
+        "Saturo Technology",
+        "July 2025 — Present · NetSuite development and integrations."
+      ],
+      [
+        "Experience",
+        "EduCloud",
+        "January — April 2025 · Java full-stack internship."
+      ],
+      [
+        "Education",
+        "B.Tech, Computer Science",
+        "2024 · CGPA 8.24 · Java Full Stack Development certification."
+      ],
+      [
+        "ERP",
+        "SuiteScript 2.1",
+        "Map/Reduce, Suitelets, saved searches and SuiteFlow for NetSuite workflows."
+      ],
+      [
+        "Integrations",
+        "REST APIs",
+        "Employee data synchronization and Slack notifications."
+      ],
+      [
+        "Web development",
+        "Java & JavaScript",
+        "Spring MVC for employee records and React for location-based travel search."
+      ],
+      [
+        "Research",
+        "Travel Advisor Using Web Technology",
+        "Co-author · The Indian Journal of Technical Education · January 2024 · pp. 315–320"
+      ]
+    ],
+    "Contact": [
+      "Let’s connect",
+      "I’m based in Maharashtra, India. I enjoy conversations about NetSuite development, integrations and practical uses for AI."
+    ]
+  },
+  "notes": [
+    [
+      "Daily schedule → HR API → Map/Reduce → NetSuite",
+      "I split the sync across six SuiteScript libraries. Separating API access, employee updates and lookup caching lets me change the integration without rewriting record logic.",
+      "A key constraint is NetSuite’s usage limits. Processing records in batches and reusing lookup results keeps the work manageable."
+    ],
+    [
+      "Record event → RESTlet → Slack channel",
+      "I built this proof of concept during my internship to show how a record change could reach a team in Slack.",
+      "I demonstrated the notification flow to stakeholders. The prototype illustrates the integration path without exposing internal channels or record data."
+    ],
+    [
+      "Location → Places and weather APIs → Map and list",
+      "The React interface pairs a map with local places and weather. A related academic prototype explores login screens, a dashboard and rule-based voice commands.",
+      "I co-authored Travel Advisor Using Web Technology, published in The Indian Journal of Technical Education, volume 47, special issue 2, January 2024, pages 315–320."
+    ],
+    [
+      "Oldest advance → Allocation → Ledger entry",
+      "I added a transaction ledger to track advances in first-in, first-out order.",
+      "For example, a ₹700 settlement against advances of ₹500 and ₹400 clears the first and leaves ₹200 on the second. These are illustrative amounts."
+    ],
+    [
+      "Spring MVC → Data access objects → JPA",
+      "This Java project separates request handling from persistence. Employee and administrator records have their own models and data access classes.",
+      "The project gave me a way to practice keeping database operations outside controller methods."
+    ],
+    [
+      "Entry form → React state → Expense list",
+      "The form captures a new expense and passes it back to the parent component. The list then reflects the updated state.",
+      "I use sample records to explore the interface. This version keeps the example focused on client-side state."
+    ]
+  ]
+}
