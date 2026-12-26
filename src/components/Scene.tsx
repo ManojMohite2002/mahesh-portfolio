@@ -1,215 +1,484 @@
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useRef, useState } from "react";
-import { Group } from "three";
+import { useMemo, useState, useRef } from "react";
 import { useReducedMotion } from "motion/react";
+import {
+  CatmullRomCurve3,
+  Vector3,
+  Group,
+  Shape,
+  SphereGeometry,
+  Object3D,
+  InstancedMesh,
+  MeshStandardMaterial,
+  Color,
+  MathUtils,
+} from "three";
+import { Smile } from "lucide-react";
 type V = [number, number, number];
-function Part({
+const skin = "#bb7046",
+  hair = "#291c1b",
+  coffee = "#3c2019",
+  coat = "#c89968",
+  cream = "#fff4dc";
+function Oval({
   p,
   s,
   c,
-  box = false,
-  r = [0, 0, 0],
+  r = 0,
+  gloss = 0.62,
 }: {
   p: V;
   s: V;
   c: string;
-  box?: boolean;
-  r?: V;
+  r?: number;
+  gloss?: number;
 }) {
   return (
-    <mesh position={p} scale={s} rotation={r}>
-      {box ? <boxGeometry /> : <sphereGeometry args={[0.5, 32, 24]} />}
-      <meshStandardMaterial color={c} roughness={0.63} />
+    <mesh position={p} scale={s} rotation-z={r}>
+      <sphereGeometry args={[1, 40, 28]} />
+      <meshStandardMaterial color={c} roughness={gloss} />
     </mesh>
   );
 }
-const skin = "#b66a3e",
-  hair = "#261711",
-  suit = "#cda87d",
-  wood = "#854222";
-function Model({ wave }: { wave: number }) {
-  const head = useRef<Group>(null!),
-    arm = useRef<Group>(null!),
-    world = useRef<Group>(null!),
-    reduce = useReducedMotion(),
-    start = useRef(0),
+function Stroke({
+  pts,
+  width,
+  c,
+  closed = false,
+}: {
+  pts: V[];
+  width: number;
+  c: string;
+  closed?: boolean;
+}) {
+  const path = useMemo(
+    () =>
+      new CatmullRomCurve3(
+        pts.map((v) => new Vector3(...v)),
+        closed,
+      ),
+    [pts, closed],
+  );
+  return (
+    <mesh>
+      <tubeGeometry args={[path, closed ? 64 : 28, width, 10, closed]} />
+      <meshStandardMaterial color={c} roughness={0.39} />
+    </mesh>
+  );
+}
+function Panel({ pts, c, z }: { pts: number[][]; c: string; z: number }) {
+  const shape = new Shape();
+  pts.forEach(([x, y], i) => (i ? shape.lineTo(x, y) : shape.moveTo(x, y)));
+  shape.closePath();
+  return (
+    <mesh position-z={z}>
+      <extrudeGeometry
+        args={[
+          shape,
+          {
+            depth: 0.018,
+            bevelThickness: 0.012,
+            bevelSize: 0.012,
+            bevelSegments: 3,
+          },
+        ]}
+      />
+      <meshStandardMaterial color={c} />
+    </mesh>
+  );
+}
+// Hairline follows the skull, with a short tapered cut around the temples.
+function CrewCut() {
+  const cap = useMemo(() => {
+    const shell = new SphereGeometry(1, 96, 42, 0, Math.PI * 2, 0, Math.PI / 2);
+    const at = (a: number, t: number) => {
+      const front = Math.max(0, Math.sin(a));
+      const end =
+        1.66 - 0.81 * Math.pow(front, 0.55) + 0.028 * Math.cos(6 * a) * front;
+      const u = t * end;
+      return new Vector3(
+        -1.013 * Math.cos(a) * Math.sin(u),
+        1.15 * Math.cos(u) + 0.04,
+        0.949 * Math.sin(a) * Math.sin(u) - 0.04,
+      );
+    };
+    const pos = shell.attributes.position;
+    for (let i = 0; i < pos.count; i++)
+      pos.setXYZ(
+        i,
+        ...at(((i % 97) / 96) * Math.PI * 2, Math.floor(i / 97) / 42).toArray(),
+      );
+    shell.computeVertexNormals();
+    const strands = new InstancedMesh(
+      new SphereGeometry(1, 6, 5),
+      new MeshStandardMaterial({ roughness: 0.82 }),
+      3900,
+    );
+    const obj = new Object3D();
+    let seed = 26;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < strands.count; i++) {
+      const t = Math.sqrt(rand()),
+        point = at(rand() * Math.PI * 2, t);
+      obj.position.copy(point);
+      obj.quaternion.setFromUnitVectors(
+        new Vector3(0, 1, 0),
+        point
+          .clone()
+          .normalize()
+          .add(new Vector3(0.32 + rand() * 0.3, 0, -0.25))
+          .normalize(),
+      );
+      obj.scale.set(0.02, 0.035 + (0.11 + rand() * 0.07) * (1 - t), 0.02);
+      obj.updateMatrix();
+      strands.setMatrixAt(i, obj.matrix);
+      strands.setColorAt(
+        i,
+        new Color()
+          .setScalar(0.008 + rand() * 0.017)
+          .multiply(new Color(1, 0.66, 0.49)),
+      );
+    }
+    return { shell, strands };
+  }, []);
+  return (
+    <>
+      <mesh geometry={cap.shell}>
+        <meshStandardMaterial color={hair} />
+      </mesh>
+      <primitive object={cap.strands} />
+    </>
+  );
+}
+
+function HeadShape() {
+  const geometry = useMemo(() => {
+    const g = new SphereGeometry(1, 96, 84);
+    const attr = g.attributes.position;
+    for (let i = 0; i < attr.count; i++) {
+      const y = attr.getY(i),
+        x = attr.getX(i),
+        z = attr.getZ(i);
+      const lower = MathUtils.smoothstep(-y, 0.03, 0.84);
+      attr.setXYZ(
+        i,
+        x * (1 + 0.1 * lower),
+        y * 1.108,
+        z * (0.925 + lower * 0.06) - 0.04 + lower * 0.085,
+      );
+    }
+    g.computeVertexNormals();
+    return g;
+  }, []);
+  return (
+    <mesh geometry={geometry}>
+      <meshStandardMaterial color={skin} roughness={0.76} />
+    </mesh>
+  );
+}
+function Face({ greeting }: { greeting: number }) {
+  const lids = useRef<Group>(null!),
+    head = useRef<Group>(null!),
+    eyes = useRef<Group>(null!),
+    brows = useRef<Group>(null!),
+    mouth = useRef<Group>(null!);
+  const reduce = useReducedMotion(),
+    begin = useRef(0),
     last = useRef(-1);
-  useFrame(({ clock, pointer }) => {
-    let t = clock.elapsedTime;
-    if (last.current !== wave) {
-      last.current = wave;
-      start.current = t;
+  useFrame(({ clock, pointer }, dt) => {
+    const now = clock.elapsedTime;
+    if (last.current !== greeting) {
+      last.current = greeting;
+      begin.current = now;
     }
-    if (reduce) {
-      arm.current.rotation.z = wave % 2 ? 0.58 : 0.18;
-      return;
-    }
-    world.current.rotation.y +=
-      (pointer.x * 0.47 - world.current.rotation.y) * 0.07;
-    head.current.rotation.y = -pointer.x * 0.32;
-    head.current.rotation.x = -pointer.y * 0.22;
-    if (!reduce) {
-      head.current.position.y = 0.8 + 0.025 * Math.sin(t * 2);
-      arm.current.rotation.z =
-        0.24 +
-        Math.sin((t - start.current) * 10) *
-          0.45 *
-          Math.max(0, 1 - (t - start.current) / 2.5);
-    }
+    const t = now - begin.current;
+    const pulse = (at: number, len: number) =>
+      Math.exp(-(((t - at) / len) ** 2));
+    const grin = reduce
+      ? greeting % 2
+      : MathUtils.smoothstep(t, 0, 0.48) *
+        (1 - MathUtils.smoothstep(t, 1.65, 2.6));
+    const turn = reduce ? 0 : 0.26 * pointer.x + 0.042 * Math.sin(now * 0.85);
+    const pitch = reduce
+      ? 0
+      : -0.16 * pointer.y + 0.18 * pulse(0.55, 0.23) - 0.05 * pulse(0.99, 0.28);
+    const group = head.current;
+    group.rotation.y = MathUtils.damp(group.rotation.y, turn, 5, dt);
+    group.rotation.x = MathUtils.damp(group.rotation.x, pitch, 7, dt);
+    group.rotation.z = reduce
+      ? 0
+      : -0.018 - 0.07 * grin + 0.022 * Math.sin(now);
+    group.position.y = reduce
+      ? 0.36
+      : 0.36 + 0.018 * Math.sin(now * 1.8) - 0.045 * pulse(0.55, 0.23);
+    const blink = reduce
+      ? 0
+      : Math.max(
+          pulse(0.45, 0.062),
+          Math.exp(-((((now % 4.7) - 3.25) / 0.075) ** 2)),
+        );
+    lids.current.visible = blink >= 0.82;
+    eyes.current.visible = blink < 0.82;
+    eyes.current.scale.y = (1 - 0.997 * blink) * (1 - 0.1 * grin);
+    brows.current.position.y = 0.05 * grin;
+    mouth.current.scale.set(1 + 0.14 * grin, 0.7 + 0.6 * grin, 1);
   });
   return (
-    <group ref={world} position={[0, -0.1, 0]}>
-      <mesh position={[0, -1.64, 0]}>
-        <cylinderGeometry args={[2.08, 2, 0.16, 64]} />
-        <meshStandardMaterial color="#9c6849" />
-      </mesh>
-      <Part box p={[0, -0.25, -0.6]} s={[1.6, 2, 0.22]} c="#573729" />
-      <Part p={[0, -0.43, 0]} s={[1.58, 1.92, 0.95]} c={suit} />
-      <Part p={[0, 0, 0.39]} s={[0.48, 1, 0.2]} c="ivory" />
-
-      {/* Collar, lapels and buttons */}
+    <group ref={head} position={[0, 0.36, 0]}>
+      <HeadShape />
+      <CrewCut />
       {[-1, 1].map((k) => (
-        <group key={k}>
-          <Part
-            box
-            p={[k * 0.26, -0.27, 0.45]}
-            s={[0.17, 0.68, 0.05]}
-            r={[0, 0, -k * 0.43]}
-            c="#af7748"
+        <group key={k} scale-x={k}>
+          <Oval
+            p={[0.975, -0.135, -0.03]}
+            s={[0.185, 0.266, 0.132]}
+            c={skin}
+            r={-0.26}
           />
-          <Part
-            box
-            p={[k * 0.13, -0.09, 0.5]}
-            s={[0.13, 0.3, 0.04]}
-            r={[0, 0, -k * 0.49]}
-            c="#fff0d2"
+          <Oval
+            p={[1.025, -0.145, 0.06]}
+            s={[0.085, 0.141, 0.05]}
+            c="#994c32"
+          />
+          <Stroke
+            pts={[
+              [0.813, 0.015, 0.824],
+              [0.979, 0.02, 0.34],
+              [1, 0.065, -0.03],
+            ]}
+            c={hair}
+            width={0.028}
           />
         </group>
       ))}
-      <Part p={[0, -0.36, 0.5]} s={[0.06, 0.06, 0.05]} c="#995a32" />
-      <group ref={head} position={[0, 0.8, 0]}>
-        <Part p={[0, 0, 0]} s={[1.94, 1.96, 1.73]} c={skin} />
-        <Part p={[0, 0.5, -0.14]} s={[2, 1.23, 1.74]} c={hair} />
-        <Part p={[0, -0.18, 0.87]} s={[0.16, 0.17, 0.15]} c={skin} />
-        <Part box p={[0, 0.01, 0.91]} s={[0.23, 0.045, 0.04]} c={hair} />
+      <group ref={brows}>
         {[-1, 1].map((k) => (
-          <group key={k}>
-            <Part p={[k * 0.93, -0.08, 0]} s={[0.3, 0.46, 0.24]} c={skin} />
-            <Part p={[k * 0.38, 0.01, 0.78]} s={[0.24, 0.31, 0.16]} c={hair} />
-            <Part
-              p={[k * 0.38 - 0.035, 0.065, 0.86]}
-              s={[0.065, 0.065, 0.04]}
-              c="white"
-            />
-            <Part
-              p={[k * 0.38, 0.36, 0.76]}
-              s={[0.35, 0.06, 0.07]}
+          <group key={k} scale-x={k}>
+            <Stroke
+              pts={[
+                [0.163, 0.328, 0.81],
+                [0.36, 0.393, 0.77],
+                [0.535, 0.385, 0.683],
+                [0.66, 0.338, 0.59],
+              ]}
               c={hair}
-              r={[0, 0, -k * 0.13]}
+              width={0.048}
             />
-            <mesh position={[k * 0.38, 0, 0.91]} scale={[1, 0.84, 1]}>
-              <torusGeometry args={[0.32, 0.031, 12, 48]} />
-              <meshStandardMaterial color="#211615" />
-            </mesh>
+            <Oval p={[0.16, 0.327, 0.81]} s={[0.048, 0.048, 0.048]} c={hair} />
           </group>
         ))}
-        <mesh rotation={[0, 0, Math.PI * 1.18]} position={[0, -0.25, 0.8]}>
-          <torusGeometry args={[0.22, 0.024, 10, 32, 2]} />
-          <meshStandardMaterial color="#5d2619" />
-        </mesh>
       </group>
-      <Part p={[-0.96, -0.36, 0]} s={[1.04, 0.44, 0.48]} c={suit} />
-      <group ref={arm} position={[-1.34, -0.35, 0]}>
-        <Part p={[0, 0.42, 0]} s={[0.43, 1, 0.44]} c={suit} />
-        <Part p={[0, 1, 0]} s={[0.39, 0.46, 0.26]} c={skin} />
-        {[0, 1, 2, 3].map((i) => (
-          <Part
-            key={i}
-            p={[i * 0.097 - 0.15, 1.22, 0]}
-            s={[0.095, 0.34 - Math.abs(i - 1.5) * 0.06, 0.12]}
-            c={skin}
-          />
-        ))}
-        <Part
-          p={[0.2, 1, 0.04]}
-          s={[0.16, 0.29, 0.16]}
-          c={skin}
-          r={[0, 0, -0.6]}
-        />
-      </group>
-      <Part p={[0.81, -0.44, 0.19]} s={[0.55, 1, 0.66]} c={suit} />
-      <Part box p={[0, -0.71, 0.79]} s={[3.35, 0.15, 1.15]} c={wood} />
-      {[-1, 1].map((k) => (
-        <Part
-          key={k}
-          box
-          p={[k * 1.35, -1.14, 0.66]}
-          s={[0.15, 0.84, 0.72]}
-          c={wood}
-        />
-      ))}
-      <Part
-        box
-        p={[0.48, -0.23, 1.1]}
-        s={[1.44, 0.84, 0.075]}
-        r={[-0.22, 0, 0]}
-        c="#9d9b9a"
-      />
-      <Part p={[0.48, -0.24, 1.17]} s={[0.19, 0.19, 0.05]} c="white" />
 
-      {/* Coffee, notebook, and brass task lamp */}
-      <mesh position={[-0.9, -0.227, 0.88]}>
-        <cylinderGeometry args={[0.157, 0.157, 0.01, 32]} />
-        <meshStandardMaterial color="#38190c" />
-      </mesh>
-      <mesh position={[-1.07, -0.44, 0.88]}>
-        <torusGeometry args={[0.105, 0.029, 12, 30]} />
-        <meshStandardMaterial color="ivory" />
-      </mesh>
-      <group position={[-0.49, -0.58, 0.98]} rotation={[0, -0.22, 0]}>
-        <Part box p={[0, 0, 0]} s={[0.39, 0.078, 0.5]} c="#753520" />
-        <Part box p={[0, 0, 0.01]} s={[0.37, 0.045, 0.51]} c="#ffead4" />
-      </group>
-      <group position={[1.42, -0.62, 0.47]}>
-        <Part p={[0, 0, 0]} s={[0.4, 0.12, 0.4]} c="#af7229" />
-        <Part p={[0, 0.62, 0]} s={[0.07, 1.3, 0.07]} c="#bd822f" />
-        <Part p={[-0.12, 1.24, 0]} s={[0.44, 0.07, 0.07]} c="#bd822f" />
-        <mesh position={[-0.29, 1.11, 0]} rotation={[0, 0, -0.26]}>
-          <cylinderGeometry args={[0.105, 0.29, 0.3, 28]} />
-          <meshStandardMaterial color="#c58945" metalness={0.5} />
-        </mesh>
-        <Part p={[-0.33, 0.98, 0]} s={[0.32, 0.14, 0.32]} c="#fff0ae" />
-        <pointLight
-          position={[-0.35, 0.83, 0.16]}
-          intensity={1.1}
-          color="#ffe1a4"
-          distance={2.3}
-        />
-      </group>
-      <group position={[-1.5, -0.6, 0.55]}>
-        <mesh position={[0, 0.1, 0]}>
-          <cylinderGeometry args={[0.14, 0.1, 0.25, 20]} />
-          <meshStandardMaterial color="#d88957" />
-        </mesh>
-        {[-1, 0, 1].map((i) => (
-          <Part
-            key={i}
-            p={[i * 0.1, 0.32, 0.07]}
-            s={[0.11, 0.34, 0.13]}
-            c="#667641"
-            r={[0, 0, -i * 0.65]}
-          />
+      <group ref={lids} visible={false}>
+        {[-1, 1].map((k) => (
+          <group
+            key={k}
+            position={[0.394 * k, -0.044, 0.766]}
+            rotation-y={k * 0.29}
+          >
+            <Stroke
+              pts={[
+                [-0.192, 0, 0.055],
+                [0, -0.024, 0.084],
+                [0.192, 0, 0.055],
+              ]}
+              c={coffee}
+              width={0.012}
+            />
+          </group>
         ))}
       </group>
-      <mesh position={[-0.9, -0.43, 0.88]}>
-        <cylinderGeometry args={[0.18, 0.15, 0.4, 32]} />
-        <meshStandardMaterial color="#fff0d3" />
-      </mesh>
+      <group ref={eyes} position-y={-0.044}>
+        {[-1, 1].map((k) => (
+          <group key={k} position={[0.394 * k, 0, 0.766]} rotation-y={k * 0.29}>
+            <Oval p={[0, 0, 0]} s={[0.226, 0.203, 0.113]} c="#fff3e3" />
+            <Oval
+              p={[-k * 0.025, 0, 0.089]}
+              s={[0.148, 0.175, 0.06]}
+              c={coffee}
+              gloss={0.29}
+            />
+            <Oval
+              p={[-k * 0.025, 0, 0.128]}
+              s={[0.105, 0.13, 0.036]}
+              c="#170f10"
+              gloss={0.26}
+            />
+            <Oval
+              p={[-0.059 - k * 0.025, 0.077, 0.16]}
+              s={[0.034, 0.034, 0.012]}
+              c="white"
+            />
+            <Oval
+              p={[0.043 - k * 0.025, -0.054, 0.167]}
+              s={[0.014, 0.014, 0.006]}
+              c="ivory"
+            />
+            <Stroke
+              pts={[
+                [-0.218, 0.04, 0.038],
+                [-0.155, 0.148, 0.061],
+                [0, 0.199, 0.062],
+                [0.16, 0.14, 0.061],
+                [0.215, 0.056, 0.035],
+              ]}
+              c={coffee}
+              width={0.018}
+            />
+          </group>
+        ))}
+      </group>
+      {[-1, 1].map((k) => (
+        <group key={k} scale-x={k}>
+          <Stroke
+            closed
+            pts={[
+              [0.076, 0.141, 0.995],
+              [0.16, 0.22, 0.99],
+              [0.57, 0.24, 0.956],
+              [0.803, 0.19, 0.87],
+              [0.78, -0.106, 0.876],
+              [0.664, -0.263, 0.91],
+              [0.36, -0.31, 0.996],
+              [0.154, -0.246, 1.004],
+              [0.087, -0.066, 1.008],
+            ]}
+            width={0.031}
+            c="#241b1c"
+          />
+          <Oval p={[0.793, 0.11, 0.912]} s={[0.041, 0.017, 0.02]} c="#d7a265" />
+        </group>
+      ))}
+      <Stroke
+        pts={[
+          [-0.084, 0.07, 1],
+          [0, 0.093, 1.018],
+          [0.084, 0.07, 1],
+        ]}
+        width={0.025}
+        c={hair}
+      />
+      <Oval p={[0, -0.227, 0.869]} s={[0.127, 0.111, 0.128]} c="#bd7146" />
+      <group ref={mouth} position={[0, -0.528, 0.83]}>
+        <Panel
+          pts={[
+            [-0.276, 0.054],
+            [-0.17, 0.019],
+            [0, 0.01],
+            [0.17, 0.019],
+            [0.276, 0.054],
+            [0.21, -0.058],
+            [0.107, -0.124],
+            [0, -0.137],
+            [-0.107, -0.124],
+            [-0.21, -0.058],
+          ]}
+          z={0}
+          c="#632723"
+        />
+        <Panel
+          pts={[
+            [-0.238, 0.022],
+            [0, -0.005],
+            [0.238, 0.022],
+            [0.155, -0.035],
+            [0, -0.06],
+            [-0.155, -0.035],
+          ]}
+          z={0.025}
+          c="#fff5e4"
+        />
+      </group>
     </group>
   );
 }
+function Blazer() {
+  return (
+    <group position-y={-1.15}>
+      <Oval p={[0, 0.5, 0]} s={[0.367, 0.54, 0.356]} c={skin} />
+      <Oval p={[0, -0.55, -0.03]} s={[1.24, 1.005, 0.575]} c={coat} />
+      <Panel
+        pts={[
+          [-0.383, 0.394],
+          [0, 0.197],
+          [0.383, 0.394],
+          [0, -0.72],
+        ]}
+        c={cream}
+        z={0.572}
+      />
+      {[-1, 1].map((k) => (
+        <group key={k} scale-x={k}>
+          <Oval
+            p={[1.012, -0.549, 0]}
+            s={[0.41, 0.82, 0.416]}
+            r={0.34}
+            c={coat}
+          />
+          <Panel
+            pts={[
+              [0.364, 0.432],
+              [0.596, 0.19],
+              [0.467, 0.116],
+              [0.695, 0.013],
+              [0.026, -0.75],
+            ]}
+            z={0.597}
+            c="#ddb38b"
+          />
+          <Panel
+            pts={[
+              [0.36, 0.472],
+              [0.09, 0.218],
+              [0.223, 0.018],
+              [0.416, 0.31],
+            ]}
+            z={0.63}
+            c="#fffbf2"
+          />
+          <Stroke
+            pts={[
+              [0.437, 0.345, 0.629],
+              [0.571, 0.199, 0.629],
+              [0.425, 0.113, 0.629],
+              [0.653, 0.008, 0.629],
+              [0.123, -0.61, 0.629],
+            ]}
+            width={0.005}
+            c="#9a6741"
+          />
+        </group>
+      ))}
+      <Oval p={[0, -0.09, 0.62]} s={[0.034, 0.034, 0.02]} c="#c7ae92" />
+      <Panel
+        pts={[
+          [0.568, -0.34],
+          [0.655, -0.24],
+          [0.739, -0.297],
+          [0.834, -0.225],
+          [0.924, -0.324],
+        ]}
+        c={cream}
+        z={0.48}
+      />
+      <PartLine />
+    </group>
+  );
+}
+function PartLine() {
+  return (
+    <Stroke
+      pts={[
+        [0.55, -0.34, 0.56],
+        [0.935, -0.32, 0.56],
+      ]}
+      width={0.02}
+      c="#af784f"
+    />
+  );
+}
 export default function Scene({ dark }: { dark: boolean }) {
-  const [wave, set] = useState(0);
+  const [greeting, set] = useState(0);
   const [supported] = useState(
     () => !!document.createElement("canvas").getContext("webgl2"),
   );
@@ -217,26 +486,52 @@ export default function Scene({ dark }: { dark: boolean }) {
     return (
       <img
         src={dark ? "night.png" : "day.png"}
-        alt="Workspace portrait · WebGL unavailable"
+        alt="Mahesh at his desk. WebGL is unavailable."
       />
     );
   return (
-    <div className="h-full w-full">
-      <Canvas dpr={[1, 1.6]} camera={{ position: [0, 1.2, 7], fov: 39 }}>
-        <ambientLight intensity={dark ? 0.85 : 1.6} />
+    <div
+      className="h-full w-full"
+      style={{
+        background: dark
+          ? "radial-gradient(ellipse,#603416,transparent 70%)"
+          : "radial-gradient(ellipse,#efd0ad,transparent 70%)",
+      }}
+    >
+      <Canvas
+        dpr={[1, 1.75]}
+        camera={{ position: [0, 0, 7.9], fov: 26 }}
+        style={{ clipPath: "ellipse(47% 49% at 50% 50%)" }}
+        onPointerMissed={() => set((v) => v + 1)}
+      >
+        <hemisphereLight args={["#fff6ee", "#ffdfd3", dark ? 1.15 : 1.85]} />
         <directionalLight
-          position={[3, 5, 4]}
-          intensity={2.3}
-          color="#fff0d9"
+          position={[-3, 4, 5]}
+          intensity={dark ? 1.75 : 2.25}
+          color="#fff3de"
         />
-        <pointLight position={[-2, 2, -1]} intensity={19} color="#ffae50" />
-        <Model wave={wave} />
+        <directionalLight
+          position={[3, 1, 2]}
+          intensity={dark ? 0.64 : 0.76}
+          color="#c4deff"
+        />
+        <pointLight
+          position={[1.4, 1.7, -1.1]}
+          intensity={dark ? 22 : 14}
+          color="#ffb756"
+        />
+        <group onClick={() => set((v) => v + 1)}>
+          <Blazer />
+          <Face greeting={greeting} />
+        </group>
       </Canvas>
       <button
+        type="button"
         className="switch left-0 right-auto"
-        onClick={() => set(wave + 1)}
+        onClick={() => set((v) => v + 1)}
       >
-        Wave 👋
+        <Smile size={16} />
+        Say hello
       </button>
     </div>
   );
