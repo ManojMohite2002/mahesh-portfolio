@@ -6,6 +6,7 @@ import { Sun, Moon, Menu, X, Download, Search } from "lucide-react";
 import Markdown from "react-markdown";
 import { data, notes } from "./data/site.json";
 import "./styles.css";
+import Skills from "./components/Skills";
 import Experience from "./components/Experience";
 import About from "./components/About";
 import Home from "./components/Home";
@@ -231,6 +232,8 @@ function App() {
           <About />
         ) : name === "Experience" ? (
           <Experience />
+        ) : name === "Skills" ? (
+          <Skills />
         ) : (
           <Page name={name as keyof typeof data} id={id} />
         )}

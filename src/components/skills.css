@@ -1,0 +1,249 @@
+.skillPage {
+  padding-block: clamp(35px, 5vw, 76px);
+}
+.skillIntro,
+.skillBar,
+.skillBar > div,
+.skillBar label,
+.skillTop,
+.labBadge,
+.skillPage .read,
+.skillPage .pill {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.skillIntro,
+.skillBar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.skillIntro h1 {
+  font-size: clamp(52px, 6.7cqw, 94px);
+  margin: 10px 0 14px;
+}
+.skillIntro p {
+  max-width: none;
+  margin: 0;
+}
+.skillPage .labBadge {
+  background: #35261f;
+  color: #fff1df;
+  padding: 23px 25px;
+  border-radius: 18px;
+  font: 26px Georgia;
+  letter-spacing: -0.03em;
+  gap: 21px;
+  box-shadow: 0 8px 18px #3a200914;
+}
+.labBadge svg,
+.labBadge small {
+  color: #efbc86;
+}
+.labBadge small {
+  display: block;
+  font-size: 10px;
+  margin-bottom: 7px;
+}
+.skillBar {
+  margin: 36px 0 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.skillBar > div {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.skillBar button {
+  padding: 10px 17px;
+  border-radius: 30px;
+  font-size: 15px;
+  border: 1px solid var(--line);
+}
+.skillBar [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.skillBar label {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  color: var(--muted);
+  padding: 0 17px;
+  gap: 8px;
+}
+.skillBar label:focus-within {
+  outline: 2px solid var(--accent);
+}
+.skillBar input {
+  border: 0;
+  outline: none;
+  padding: 11px 0;
+  width: 190px;
+  font-size: 15px;
+  color: var(--ink);
+  background: none;
+}
+.skillBar input::placeholder {
+  color: var(--muted);
+}
+.skillGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.skillTile {
+  text-align: left;
+  border: 1px solid var(--line);
+  background: #ffffff48;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 2vw, 32px);
+  border-radius: 19px;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.dark .skillTile {
+  background: #ffffff07;
+}
+.skillTile:hover,
+.skillTile:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 10px 22px #48230c14;
+  background: #c9833814;
+}
+.skillTop {
+  width: 100%;
+  gap: 12px;
+}
+.skillTop > :last-child {
+  margin-left: auto;
+  transition: transform 0.22s;
+}
+.skillTile:hover .skillTop > :last-child {
+  transform: translate(3px, -3px);
+}
+.skillTop small {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.skillIcon {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  background: #f1c299;
+  color: #683215;
+  border-radius: 15px;
+}
+[data-kind="Projects"] .skillIcon {
+  background: #cdd9c2;
+  color: #324d32;
+}
+[data-kind="Learning"] .skillIcon {
+  background: #d8c6e4;
+  color: #463058;
+}
+[data-kind="Tools"] .skillIcon {
+  background: #c8dae0;
+  color: #224657;
+}
+.skillTile strong {
+  font: normal clamp(24px, 2.35vw, 34px)/1.15 Georgia;
+  letter-spacing: -0.04em;
+  margin: 25px 0 10px;
+}
+.skillTags {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.skillPage dialog {
+  position: fixed;
+  margin: auto;
+  border: none;
+  background: var(--bg);
+  color: var(--ink);
+  width: min(520px, 92vw);
+  max-height: 90dvh;
+  border-radius: 24px;
+  box-shadow: 0 25px 70px #25140e50;
+}
+.skillPage dialog::backdrop {
+  background: #20120aa8;
+  backdrop-filter: blur(4px);
+}
+.skillPage dialog > div {
+  padding: clamp(22px, 4vw, 40px);
+}
+.skillPage dialog h2 {
+  font-size: clamp(32px, 4vw, 46px);
+  margin-bottom: 12px;
+}
+.skillPage dialog .read {
+  margin-top: 28px;
+}
+.skillPage:has(dialog[open]) .skillTile {
+  box-shadow: none;
+}
+.noSkills {
+  text-align: center;
+  padding: 50px 0;
+}
+.noSkills button {
+  margin: auto;
+}
+@container (max-width:1000px) {
+  .skillGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .skillBar label {
+    width: 100%;
+  }
+  .skillBar input {
+    width: 100%;
+  }
+}
+@container (max-width:690px) {
+  .skillGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .skillIntro .labBadge {
+    width: 100%;
+    font-size: 22px;
+    padding: 16px 20px;
+  }
+  .labBadge svg:last-child {
+    margin-left: auto;
+  }
+  .skillBar {
+    margin: 20px 0;
+    border: none;
+    padding: 0;
+  }
+  .skillBar button {
+    padding: 8px 11px;
+    font-size: 14px;
+  }
+  .skillTile strong {
+    margin: 16px 0 6px;
+  }
+  .skillIcon {
+    width: 40px;
+    height: 40px;
+  }
+  .skillPage .careerEnd {
+    flex-wrap: wrap;
+  }
+  .skillPage .pill {
+    padding: 11px 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skillPage * {
+    transition: none !important;
+  }
+}
