@@ -4,8 +4,9 @@ import { HashRouter, NavLink, Link, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { Sun, Moon, Menu, X, Download, Search } from "lucide-react";
 import Markdown from "react-markdown";
-import { data, notes } from "./data/site.json";
+import { data } from "./data/site.json";
 import "./styles.css";
+import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Experience from "./components/Experience";
 import About from "./components/About";
@@ -27,49 +28,16 @@ const names = ["Home", ...Object.keys(data)],
     "/resume",
     "/contact",
   ];
-const groups = [
-  "Enterprise",
-  "Enterprise",
-  "Academic",
-  "Enterprise",
-  "Personal",
-  "Personal",
-];
-function Cards({
-  name,
-  featured = false,
-}: {
-  name: keyof typeof data;
-  featured?: boolean;
-}) {
-  const [filter, set] = useState("All"),
-    [search, query] = useState("");
-  const project = name === "Projects",
-    blog = name === "Journal";
+function Cards({ name }: { name: keyof typeof data }) {
+  const [search, query] = useState("");
+  const blog = name === "Journal";
   const rows = (data[name].slice(2) as string[][])
     .map((row, i) => ({ row, i }))
-    .filter(
-      ({ row, i }) =>
-        (!featured || i < 3) &&
-        (filter === "All" || groups[i] === filter) &&
-        row.join(" ").toLowerCase().includes(search.toLowerCase()),
+    .filter(({ row }) =>
+      row.join(" ").toLowerCase().includes(search.toLowerCase()),
     );
   return (
     <>
-      {project && !featured && (
-        <div className="row">
-          {["All", "Enterprise", "Academic", "Personal"].map((x) => (
-            <button
-              key={x}
-              className={"pill " + (filter === x ? "solid" : "")}
-              aria-pressed={filter === x}
-              onClick={() => set(x)}
-            >
-              {x}
-            </button>
-          ))}
-        </div>
-      )}
       {blog && (
         <label className="row">
           <Search />
@@ -89,12 +57,9 @@ function Cards({
             <small>{tag}</small>
             <h3>{title}</h3>
             <p>{desc}</p>
-            {(project || blog) && (
-              <Link
-                className="read"
-                to={(project ? "/projects/" : "/journal/") + i}
-              >
-                {project ? "View case study" : "Read entry"} ↗
+            {blog && (
+              <Link className="read" to={"/journal/" + i}>
+                Read entry ↗
               </Link>
             )}
           </article>
@@ -116,7 +81,7 @@ function Page({ name, id }: { name: keyof typeof data; id?: string }) {
     const i = Number(id),
       row = a[2 + i],
       blog = name === "Journal";
-    if (!Array.isArray(row) || (!blog && name !== "Projects"))
+    if (!Array.isArray(row) || !blog)
       return (
         <section className="sub">
           <Link to="/">Return home</Link>
@@ -127,16 +92,8 @@ function Page({ name, id }: { name: keyof typeof data; id?: string }) {
         <small>{row[0]}</small>
         <h1>{row[1]}</h1>
         <h3>{row[2]}</h3>
-        {blog ? (
-          <Markdown>{posts["./content/" + id + ".md"]}</Markdown>
-        ) : (
-          notes[i].map((s, j) => (
-            <p className={j === 0 ? "flow" : ""} key={s}>
-              {s}
-            </p>
-          ))
-        )}
-        <Link className="read" to={blog ? "/journal" : "/projects"}>
+        <Markdown>{posts["./content/" + id + ".md"]}</Markdown>{" "}
+        <Link className="read" to="/journal">
           ← All {name.toLowerCase()}
         </Link>
       </section>
@@ -234,6 +191,8 @@ function App() {
           <Experience />
         ) : name === "Skills" ? (
           <Skills />
+        ) : name === "Projects" ? (
+          <Projects id={id} />
         ) : (
           <Page name={name as keyof typeof data} id={id} />
         )}
