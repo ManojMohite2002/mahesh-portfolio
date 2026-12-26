@@ -6,6 +6,7 @@ import { Sun, Moon, Menu, X, Download, Search } from "lucide-react";
 import Markdown from "react-markdown";
 import { data, notes } from "./data/site.json";
 import "./styles.css";
+import About from "./components/About";
 import Home from "./components/Home";
 const posts = import.meta.glob("./content/*.md", {
   query: "?raw",
@@ -225,6 +226,8 @@ function App() {
       >
         {name === "Home" ? (
           <Home dark={dark} />
+        ) : name === "About" ? (
+          <About />
         ) : (
           <Page name={name as keyof typeof data} id={id} />
         )}

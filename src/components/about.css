@@ -1,0 +1,189 @@
+.bio small,
+.bio a,
+.bio figcaption {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.bioHero,
+.pathway,
+.publication section,
+.courses,
+.pastimes > div {
+  display: grid;
+  align-items: center;
+  gap: 6%;
+}
+.bioHero {
+  grid-template-columns: 0.93fr 1.07fr;
+  padding-block: clamp(42px, 6vw, 100px);
+}
+.bioHero h1 {
+  font-size: clamp(55px, 7.7cqw, 110px);
+  line-height: 0.96;
+}
+.bioHero p {
+  max-width: 43ch;
+}
+.bioHero .pill {
+  margin-top: 10px;
+}
+.bio figure {
+  position: relative;
+}
+.bio figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 48% 48% 18px 18px/32% 32% 18px 18px;
+  box-shadow: 0 15px 35px #42190420;
+}
+.bio figcaption {
+  position: absolute;
+  bottom: 20px;
+  left: -18px;
+  color: #442b18;
+  background: #fff5e8;
+  border: 1px solid #65351130;
+  padding: 11px 18px;
+  border-radius: 40px;
+  font: italic 16px Georgia;
+  box-shadow: 0 4px 18px #2b160f24;
+}
+.pathway,
+.publication section {
+  grid-template-columns: 0.85fr 1.4fr;
+  padding-block: clamp(48px, 6vw, 88px);
+}
+.pathway {
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+.chapter {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+}
+.chapter small {
+  align-self: start;
+  margin-top: 8px;
+}
+.bio h3 {
+  margin: 0;
+}
+.bio .chapter p {
+  margin: 12px 0 0;
+  max-width: 58ch;
+}
+.chapter + .chapter {
+  margin-top: 32px;
+}
+.publication {
+  background: #30251f;
+  color: #fff1df;
+}
+.publication p {
+  color: #e4d1be;
+  max-width: 55ch;
+}
+.publication small,
+.publication em,
+.publication a {
+  color: #efb783;
+}
+.publication cite {
+  font: italic 21px Georgia;
+}
+.publication .citation {
+  font-size: 14px;
+  margin: 6px 0 26px;
+}
+.cover {
+  justify-self: center;
+  width: min(87%, 280px);
+  aspect-ratio: 0.76;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #e6c398;
+  color: #3c271a;
+  padding: 9% 0 7%;
+  border-left: double 7px #86542e80;
+  transform: rotate(-5deg);
+  box-shadow:
+    9px 10px #f4e3c9,
+    16px 24px 28px #0c060555;
+}
+.cover strong,
+.cover span,
+.cover small {
+  padding-inline: 10%;
+  color: inherit;
+}
+.cover strong {
+  font: normal clamp(24px, 2.4cqw, 34px)/1.05 Georgia;
+  letter-spacing: -0.04em;
+}
+.cover span {
+  font: 12px monospace;
+}
+.courses {
+  grid-template-columns: 0.8fr 1fr 1fr;
+  padding-block: 40px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+.courses span {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.pastimes {
+  padding-block: 6%;
+}
+.pastimes > div {
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  margin-block: 36px 18px;
+}
+.pastimes svg {
+  color: var(--accent);
+}
+.pastimes h3 {
+  margin-top: 18px;
+}
+@container (max-width:850px) {
+  .bioHero,
+  .pathway,
+  .publication section,
+  .courses,
+  .pastimes > div {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .bioHero h1 br {
+    display: none;
+  }
+  .bioHero figure {
+    max-width: 510px;
+    margin: auto;
+  }
+  .bio figcaption {
+    left: 12px;
+    bottom: 12px;
+    font-size: 14px;
+  }
+  .chapter {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .cover {
+    width: 196px;
+    padding: 22px 0;
+  }
+  .pastimes {
+    padding-block: 42px;
+  }
+  .pastimes p {
+    margin-bottom: 0;
+  }
+}
