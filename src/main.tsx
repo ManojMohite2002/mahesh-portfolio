@@ -6,6 +6,7 @@ import { Sun, Moon, Menu, X } from "lucide-react";
 
 import { data } from "./data/site.json";
 import "./styles.css";
+import Contact from "./components/Contact";
 import Resume from "./components/Resume";
 import Journal from "./components/Journal";
 import Lab from "./components/Lab";
@@ -26,52 +27,6 @@ const names = ["Home", ...Object.keys(data)],
     "/resume",
     "/contact",
   ];
-function Cards({ name }: { name: keyof typeof data }) {
-  return (
-    <div className="cards">
-      {(data[name].slice(2) as string[][]).map(([tag, title, desc]) => (
-        <article key={title}>
-          <small>{tag}</small>
-          <h3>{title}</h3>
-          <p>{desc}</p>
-        </article>
-      ))}
-    </div>
-  );
-}
-function Page({ name, id }: { name: keyof typeof data; id?: string }) {
-  const a = data[name];
-  if (!a || id !== undefined)
-    return (
-      <section className="sub">
-        <h1>Page not found</h1>
-        <Link to="/">Return home</Link>
-      </section>
-    );
-  return (
-    <section className="sub">
-      <small>{name}</small>
-      <h1>
-        {a[0]}
-        <i>.</i>
-      </h1>
-      <p>{a[1]}</p>
-
-      {name === "Contact" && (
-        <div className="row">
-          <a className="pill solid" href="https://github.com/ManojMohite2002">
-            GitHub ↗
-          </a>
-          <Link className="pill" to="/journal">
-            Read my journal →
-          </Link>
-        </div>
-      )}
-
-      <Cards name={name} />
-    </section>
-  );
-}
 function App() {
   const { pathname } = useLocation(),
     [dark, toggle] = useState(() => localStorage.theme === "night"),
@@ -137,8 +92,13 @@ function App() {
           <Journal id={id} />
         ) : name === "Résumé" ? (
           <Resume />
+        ) : name === "Contact" && id === undefined ? (
+          <Contact />
         ) : (
-          <Page name={name as keyof typeof data} id={id} />
+          <section className="sub">
+            <h1>Page not found</h1>
+            <Link to="/">Return home</Link>
+          </section>
         )}
       </motion.div>
       <footer>
@@ -155,7 +115,11 @@ function App() {
             Back to top ↑
           </button>
         )}
-        <Link to="/contact">Contact ↗</Link>
+        {name === "Contact" ? (
+          <Link to="/projects">Projects ↗</Link>
+        ) : (
+          <Link to="/contact">Contact ↗</Link>
+        )}
       </footer>
     </main>
   );

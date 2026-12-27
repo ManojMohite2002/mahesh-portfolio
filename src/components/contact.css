@@ -1,0 +1,254 @@
+.contactPage {
+  padding-block: clamp(40px, 6vw, 92px) 0;
+}
+.contactIntro,
+.contactTopics {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 8%;
+}
+.contactPage small,
+.contactActions,
+.contactPage .pill,
+.postalFoot,
+.topicPanel [role="group"],
+.topicPanel button,
+.topicPanel a,
+.stampRow,
+.contactTopics > div:first-child p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.contactIntro h1 {
+  font-size: clamp(48px, 7.15cqw, 108px);
+  margin: 22px 0;
+}
+.contactIntro p {
+  max-width: 42ch;
+}
+.contactActions {
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.contactPage .copyStatus {
+  font-size: 14px;
+  min-height: 30px;
+  color: var(--accent);
+  padding-top: 8px;
+}
+.contactIntro input {
+  width: 100%;
+  max-width: 380px;
+  color: var(--ink);
+}
+.postcard {
+  width: 96%;
+  margin: auto;
+  transform: rotate(4deg);
+  position: relative;
+  isolation: isolate;
+  padding: 6%;
+  background: linear-gradient(118deg, #fffaec, #f8dfba);
+  color: #4a3022;
+  border: 1px solid #ab79484a;
+  border-radius: 9px;
+  box-shadow:
+    0 24px 38px #46200623,
+    0 4px 0 #d2b28b;
+  font-family: Georgia, serif;
+  transition: transform 0.4s;
+}
+.postcard:hover {
+  transform: rotate(1deg);
+}
+.stampRow {
+  justify-content: flex-end;
+  gap: 0;
+  color: #985737;
+}
+.stampRow > svg {
+  width: 25%;
+  margin: 0 -2%;
+  position: relative;
+  z-index: 1;
+}
+.postmark {
+  height: 68px;
+  aspect-ratio: 1;
+  border: 3px double;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  transform: rotate(-14deg);
+  font:
+    600 9px/1.6 "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.18em;
+}
+.stamp {
+  width: 24%;
+  padding: 6px;
+  background: #fffdf4;
+  color: #543c2c;
+  border: 2px dashed #dfb783;
+  text-align: center;
+  transform: rotate(-5deg);
+  font:
+    10px "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.12em;
+}
+.stamp img {
+  width: 100%;
+  aspect-ratio: 1.2;
+  object-fit: cover;
+  margin-bottom: 4px;
+}
+.postcard blockquote {
+  font: italic clamp(30px, 3.2cqw, 49px)/1.07 Georgia;
+  letter-spacing: -0.04em;
+  max-width: 10ch;
+  margin: 0 0 14px;
+}
+.postcard figcaption {
+  font: italic 19px Georgia;
+  color: #95522e;
+}
+.postalFoot {
+  border-top: 1px solid #9e683e52;
+  padding-top: 14px;
+  margin-top: 22px;
+  font:
+    14px "Segoe UI",
+    sans-serif;
+}
+.postalFoot svg:last-child {
+  margin-left: auto;
+}
+.contactTopics {
+  border-top: 1px solid var(--line);
+  padding-top: 5%;
+  margin-top: 7%;
+  grid-template-columns: 0.88fr 1.25fr;
+}
+.contactTopics h2 {
+  margin: 14px 0;
+}
+.contactTopics > div:first-child p {
+  align-items: flex-start;
+  max-width: 39ch;
+  font-size: 15px;
+}
+.contactTopics svg {
+  flex-shrink: 0;
+}
+.contactTopics > div:first-child svg {
+  margin-top: 4px;
+}
+.topicPanel {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: clamp(20px, 3vw, 44px);
+  background: #b4774510;
+}
+.topicPanel [role="group"] {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.topicPanel button {
+  font-size: 14px;
+  padding: 10px 15px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+}
+.topicPanel button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.topicPanel h3 {
+  margin: 25px 0 10px;
+}
+.topicPanel p {
+  font-size: 16px;
+  min-height: 3.3em;
+  margin: 0 0 18px;
+}
+.topicPanel a {
+  width: fit-content;
+  font-weight: 600;
+  color: var(--accent);
+}
+.topicPanel span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 7px;
+}
+.contactPage .careerEnd {
+  padding-bottom: 32px;
+  flex-wrap: wrap;
+}
+@container (max-width:940px) {
+  .contactIntro,
+  .contactTopics {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .contactIntro h1 {
+    font-size: clamp(44px, 11cqw, 78px);
+  }
+  .contactIntro p,
+  .contactTopics > div:first-child p {
+    max-width: 54ch;
+  }
+  .postcard {
+    max-width: 470px;
+    padding: clamp(18px, 5vw, 30px);
+  }
+  .contactTopics {
+    margin-top: 56px;
+    padding-top: 42px;
+  }
+  .contactTopics h2 br {
+    display: none;
+  }
+}
+@container (max-width:530px) {
+  .contactPage .pill {
+    font-size: 14px;
+    padding: 12px 14px;
+    gap: 6px;
+  }
+  .contactIntro {
+    gap: 10px;
+  }
+  .stamp {
+    width: 27%;
+    font-size: 8px;
+  }
+  .postmark {
+    height: 52px;
+  }
+  .postcard blockquote {
+    font-size: 28px;
+  }
+  .postalFoot {
+    font-size: 13px;
+  }
+  .topicPanel button {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .postcard {
+    transition: none;
+    transform: none;
+  }
+  .postcard:hover {
+    transform: none;
+  }
+}
