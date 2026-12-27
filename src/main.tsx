@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { HashRouter, NavLink, Link, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
-import { Sun, Moon, Menu, X, Download } from "lucide-react";
+import { Sun, Moon, Menu, X } from "lucide-react";
 
 import { data } from "./data/site.json";
 import "./styles.css";
+import Resume from "./components/Resume";
 import Journal from "./components/Journal";
 import Lab from "./components/Lab";
 import Projects from "./components/Projects";
@@ -55,11 +56,7 @@ function Page({ name, id }: { name: keyof typeof data; id?: string }) {
         <i>.</i>
       </h1>
       <p>{a[1]}</p>
-      {name === "Résumé" && (
-        <a className="pill solid" download href="Mahesh-Mohite.pdf">
-          <Download size={16} /> Download PDF
-        </a>
-      )}
+
       {name === "Contact" && (
         <div className="row">
           <a className="pill solid" href="https://github.com/ManojMohite2002">
@@ -138,6 +135,8 @@ function App() {
           <Lab />
         ) : name === "Journal" ? (
           <Journal id={id} />
+        ) : name === "Résumé" ? (
+          <Resume />
         ) : (
           <Page name={name as keyof typeof data} id={id} />
         )}

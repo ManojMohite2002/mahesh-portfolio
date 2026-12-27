@@ -1,0 +1,289 @@
+.resumePage {
+  padding-block: clamp(30px, 4vw, 60px);
+}
+.cvTools,
+.cvTools small,
+.cvActions,
+.resumePage .pill,
+.cvLocation,
+.cvIdentity,
+.cvRole > div,
+.cvDegree,
+.cvMenu a,
+.cvRelated a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cvTools,
+.cvIdentity,
+.cvRole > div,
+.cvDegree {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.cvTools {
+  margin-bottom: 34px;
+  gap: 22px;
+}
+.cvTools h1 {
+  font-size: clamp(48px, 6cqw, 88px);
+  margin: 12px 0 0;
+}
+.cvGrid {
+  display: grid;
+  grid-template-columns: minmax(195px, 1fr) minmax(0, 3.7fr);
+  gap: 5%;
+  align-items: start;
+}
+.cvMenu {
+  position: sticky;
+  top: 30px;
+  display: grid;
+  gap: 5px;
+}
+.cvMenu small {
+  margin: 10px 0 16px;
+}
+.cvMenu button {
+  text-align: left;
+  padding: 12px 3px;
+}
+.cvMenu span {
+  font: italic 18px Georgia;
+  color: var(--accent);
+  margin-right: 14px;
+}
+.cvMenu a {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  font-weight: 600;
+}
+.cvPaper {
+  background: #fffdf9;
+  box-shadow: 0 14px 50px #56351914;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(24px, 5cqw, 75px);
+  border-top: 6px solid var(--accent);
+  font:
+    16px/1.55 "Segoe UI",
+    sans-serif;
+}
+@media screen {
+  .dark .cvPaper {
+    background: #271d18;
+  }
+}
+.cvPaper h2 {
+  margin: 0 0 5px;
+  font-size: clamp(36px, 4.2cqw, 58px);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+.cvIdentity strong,
+.cvRole strong,
+.cvRelated a {
+  color: var(--accent);
+  font-weight: 600;
+}
+.cvLocation,
+.cvRole span,
+.cvDegree span {
+  color: var(--muted);
+  font-size: 0.91em;
+}
+.cvPaper p {
+  max-width: none;
+  font: inherit;
+  color: inherit;
+  margin: 5px 0;
+}
+.cvPaper .cvSummary {
+  margin: 22px 0;
+}
+.cvPaper h3 {
+  font:
+    700 0.81em/1.4 "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin: 30px 0 14px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 20px;
+}
+.cvPaper h4 {
+  font-weight: 650;
+  font-size: 1.08em;
+  line-height: 1.35;
+}
+.cvRole + .cvRole {
+  margin-top: 22px;
+}
+.cvPaper ul {
+  list-style: disc;
+  padding-left: 19px;
+  margin-top: 6px;
+}
+.cvPaper li + li,
+.cvPaper dl div + div {
+  margin-top: 6px;
+}
+.cvPaper li::marker {
+  color: var(--accent);
+}
+.cvPaper dl div {
+  display: grid;
+  grid-template-columns: 8em 1fr;
+}
+.cvPaper dt {
+  font-weight: 600;
+}
+.cvRelated {
+  margin-top: 15px;
+}
+@media screen {
+  @container (max-width:940px) {
+    .cvGrid {
+      display: block;
+    }
+    .cvMenu {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      position: static;
+      margin-bottom: 18px;
+      column-gap: 14px;
+    }
+    .cvMenu small,
+    .cvMenu span {
+      display: none;
+    }
+    .cvMenu button,
+    .cvMenu a {
+      font-size: 14px;
+      padding: 5px 0;
+      margin: 0;
+      border: none;
+    }
+  }
+  @container (max-width:600px) {
+    .cvActions .pill,
+    .resumePage .careerEnd .pill {
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+    .cvPaper {
+      padding: 22px 18px;
+      font-size: 15px;
+    }
+    .cvRole > div,
+    .cvDegree {
+      display: block;
+    }
+    .cvRole span {
+      display: block;
+      margin: 5px 0;
+    }
+    .cvPaper dl div {
+      display: block;
+    }
+    .cvTools {
+      margin-bottom: 16px;
+    }
+    .cvMenu {
+      column-gap: 12px;
+    }
+    .cvMenu button {
+      font-size: 13px;
+    }
+    .cvActions {
+      flex-wrap: wrap;
+    }
+    .cvIdentity strong {
+      display: block;
+    }
+    .cvPaper h3 {
+      letter-spacing: 0.09em;
+    }
+  }
+}
+@media print {
+  body:has(.resumePage),
+  main:has(.resumePage) {
+    background: white !important;
+    transition: none !important;
+  }
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+  main:has(.resumePage) > div {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  main:has(.resumePage) {
+    min-height: 0;
+    --ink: #241e19;
+    --muted: #564942;
+    --accent: #88401e;
+    --line: #c8a78f;
+    print-color-adjust: exact;
+  }
+  .cvTools,
+  .cvMenu,
+  .cvRelated,
+  .resumePage .careerEnd {
+    display: none;
+  }
+  .resumePage,
+  .cvGrid,
+  .cvPaper {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+  .cvPaper {
+    font:
+      10.5pt/1.4 Arial,
+      sans-serif;
+    color: var(--ink);
+    background: white;
+  }
+  .cvPaper h2 {
+    font-size: 30pt;
+  }
+  .cvPaper h3 {
+    margin: 13pt 0 7pt;
+    padding-bottom: 3pt;
+    font-size: 9pt;
+  }
+  .cvPaper .cvSummary {
+    margin: 10pt 0;
+  }
+  .cvPaper p,
+  .cvPaper ul,
+  .cvPaper li + li,
+  .cvPaper dl div + div {
+    margin-top: 3pt;
+  }
+  .cvRole + .cvRole {
+    margin-top: 9pt;
+  }
+  .cvPaper h4 {
+    font-size: 11pt;
+  }
+  .cvIdentity {
+    padding-top: 10pt;
+    border-top: 3pt solid var(--accent);
+  }
+  .cvLocation svg {
+    display: none;
+  }
+}
