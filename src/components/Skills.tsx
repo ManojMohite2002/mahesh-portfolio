@@ -22,7 +22,7 @@ import {
   Network,
   type LucideIcon,
 } from "lucide-react";
-import "./skills.css";
+
 
 const contexts = ["Professional", "Projects", "Learning", "Tools"] as const;
 type Skill = {

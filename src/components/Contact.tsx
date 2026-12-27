@@ -12,7 +12,6 @@ import {
   Mountain,
   Send,
 } from "lucide-react";
-import "./contact.css";
 
 const profile = "https://github.com/ManojMohite2002";
 const topics = [
@@ -45,7 +44,13 @@ function Postcard() {
           ))}
         </svg>
         <div className="stamp">
-          <img src="trail.jpg" alt="" />
+          <img
+            src="trail-1024.webp"
+            srcSet="trail-640.webp 640w, trail-1024.webp 1024w"
+            sizes="(max-width: 700px) 94vw, 700px"
+            decoding="async"
+            alt=""
+          />
           <b>MH · INDIA</b>
         </div>
       </div>

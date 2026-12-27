@@ -21,7 +21,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { data } from "../data/site.json";
-import "./home.css";
+
 const Scene = lazy(() => import("./Scene"));
 const work = [
   {
@@ -122,7 +122,15 @@ export default function Home({ dark }: { dark: boolean }) {
               </Suspense>
             ) : (
               <img
-                src={dark ? "night.png" : "day.png"}
+                src={dark ? "night-1200.webp" : "day-1200.webp"}
+                srcSet={
+                  dark
+                    ? "night-640.webp 640w, night-1200.webp 1200w"
+                    : "day-640.webp 640w, day-1200.webp 1200w"
+                }
+                sizes="(max-width: 760px) 92vw, (max-width: 1250px) 46vw, 580px"
+                width="1254"
+                height="1254"
                 fetchPriority="high"
                 alt="Mahesh waving at his desk beside a brass chess knight and journal"
               />

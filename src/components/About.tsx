@@ -11,7 +11,6 @@ import {
   Medal,
   MapPin,
 } from "lucide-react";
-import "./about.css";
 
 const chapters = [
   [
@@ -82,7 +81,10 @@ export default function About() {
         </div>
         <figure>
           <img
-            src="trail.jpg"
+            src="trail-1024.webp"
+            srcSet="trail-640.webp 640w, trail-1024.webp 1024w"
+            sizes="(max-width: 700px) 94vw, 700px"
+            decoding="async"
             width="1402"
             height="1122"
             alt="Illustration of Mahesh writing in a journal on a mountain trail at sunrise"

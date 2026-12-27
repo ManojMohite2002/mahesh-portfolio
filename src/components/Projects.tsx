@@ -18,7 +18,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { data, notes } from "../data/site.json";
-import "./projects.css";
+
 
 const catalog = [
   {

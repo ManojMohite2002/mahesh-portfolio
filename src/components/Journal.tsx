@@ -15,7 +15,6 @@ import {
 import Markdown from "react-markdown";
 import { motion, useScroll } from "motion/react";
 import { data } from "../data/site.json";
-import "./journal.css";
 
 const posts = import.meta.glob("../content/*.md", {
   query: "?raw",
@@ -83,7 +82,10 @@ function Reader({ note, back }: { note: Note; back: string }) {
         </div>
         {note.id === 2 && (
           <img
-            src="notebook.jpg"
+            src="notebook-1200.webp"
+            srcSet="notebook-640.webp 640w, notebook-1200.webp 1200w"
+            sizes="(max-width: 700px) 94vw, 700px"
+            decoding="async"
             alt="An open sketchbook, coffee and a chess knight by a mountain window"
           />
         )}
@@ -212,7 +214,13 @@ export default function Journal({ id }: { id?: string }) {
         <div className="coverEntry">
           {bookmark(feature)}
           <Link to={"/journal/2" + suffix}>
-            <img src="notebook.jpg" alt="" />
+            <img
+              src="notebook-1200.webp"
+              srcSet="notebook-640.webp 640w, notebook-1200.webp 1200w"
+              sizes="(max-width: 700px) 94vw, 700px"
+              decoding="async"
+              alt=""
+            />
             <div>
               <Meta note={feature} />
               <h2>{feature.title}</h2>

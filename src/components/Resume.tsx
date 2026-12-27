@@ -8,7 +8,7 @@ import {
   MapPin,
   FileText,
 } from "lucide-react";
-import "./resume.css";
+
 
 const jobs = [
   {

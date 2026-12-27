@@ -198,10 +198,10 @@ function Face({ greeting }: { greeting: number }) {
       ? greeting % 2
       : MathUtils.smoothstep(t, 0, 0.48) *
         (1 - MathUtils.smoothstep(t, 1.65, 2.6));
-    const turn = reduce ? 0 : 0.26 * pointer.x + 0.042 * Math.sin(now * 0.85);
+    const turn = reduce ? 0 : 0.16 * pointer.x + 0.018 * Math.sin(now * 0.85);
     const pitch = reduce
       ? 0
-      : -0.16 * pointer.y + 0.18 * pulse(0.55, 0.23) - 0.05 * pulse(0.99, 0.28);
+      : -0.1 * pointer.y + 0.1 * pulse(0.55, 0.23) - 0.05 * pulse(0.99, 0.28);
     const group = head.current;
     group.rotation.y = MathUtils.damp(group.rotation.y, turn, 5, dt);
     group.rotation.x = MathUtils.damp(group.rotation.x, pitch, 7, dt);
@@ -210,7 +210,7 @@ function Face({ greeting }: { greeting: number }) {
       : -0.018 - 0.07 * grin + 0.022 * Math.sin(now);
     group.position.y = reduce
       ? 0.36
-      : 0.36 + 0.018 * Math.sin(now * 1.8) - 0.045 * pulse(0.55, 0.23);
+      : 0.36 + 0.009 * Math.sin(now * 1.5) - 0.045 * pulse(0.55, 0.23);
     const blink = reduce
       ? 0
       : Math.max(
@@ -485,7 +485,7 @@ export default function Scene({ dark }: { dark: boolean }) {
   if (!supported)
     return (
       <img
-        src={dark ? "night.png" : "day.png"}
+        src={dark ? "night-1200.webp" : "day-1200.webp"}
         alt="Mahesh at his desk. WebGL is unavailable."
       />
     );
@@ -499,7 +499,7 @@ export default function Scene({ dark }: { dark: boolean }) {
       }}
     >
       <Canvas
-        dpr={[1, 1.75]}
+        dpr={[1, 1.4]}
         camera={{ position: [0, 0, 7.9], fov: 26 }}
         style={{ clipPath: "ellipse(47% 49% at 50% 50%)" }}
         onPointerMissed={() => set((v) => v + 1)}

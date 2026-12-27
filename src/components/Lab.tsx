@@ -18,7 +18,6 @@ import {
   Layers,
 } from "lucide-react";
 import lessons from "../data/lessons.json";
-import "./lab.css";
 
 const repo = "https://github.com/ManojMohite2002/NetSuite-Learning";
 const tracks = [
@@ -201,6 +200,7 @@ export default function Lab() {
           <p aria-live="polite">{steps[step][1]}</p>
         </div>
       </div>
+      <UsagePlanner />
       <div className="applied">
         <small>Applied at work</small>
         <h2>
@@ -227,6 +227,91 @@ export default function Lab() {
         <Link to="/journal" className="pill solid">
           Journal →
         </Link>
+      </div>
+    </section>
+  );
+}
+
+function UsagePlanner() {
+  const [units, setUnits] = useState(500);
+  const [cost, setCost] = useState(10);
+  const [reserve, setReserve] = useState(50);
+  const available = Math.max(0, units - reserve);
+  const count = Math.floor(available / cost);
+  const controls = [
+    {
+      label: "Remaining units",
+      value: units,
+      change: setUnits,
+      min: 100,
+      max: 1000,
+      step: 50,
+    },
+    {
+      label: "Units per record",
+      value: cost,
+      change: setCost,
+      min: 1,
+      max: 50,
+      step: 1,
+    },
+    {
+      label: "Safety reserve",
+      value: reserve,
+      change: setReserve,
+      min: 0,
+      max: 100,
+      step: 5,
+    },
+  ];
+  return (
+    <section className="experiment planner" aria-labelledby="planner-title">
+      <div>
+        <small>SuiteScript · Interactive example</small>
+        <h2 id="planner-title">
+          How many records <em>fit?</em>
+        </h2>
+        <p>
+          Plan a batch for an employee sync. Leave enough usage units to log the
+          outcome or schedule the next run.
+        </p>
+        <p>
+          These are sample costs. Measure your own script before choosing a
+          batch size.
+        </p>
+        <output aria-live="polite">
+          <strong>
+            {count} {count === 1 ? "record" : "records"}
+          </strong>
+          {units} − {reserve} = {available} usable units. At {cost} per record,{" "}
+          {units - count * cost} units remain after this batch.
+        </output>
+      </div>
+      <div>
+        {controls.map((c) => (
+          <label key={c.label}>
+            {c.label}
+            <b>{c.value}</b>
+            <input
+              type="range"
+              min={c.min}
+              max={c.max}
+              step={c.step}
+              value={c.value}
+              onChange={(e) => c.change(e.target.valueAsNumber)}
+            />
+          </label>
+        ))}
+        <button
+          className="read"
+          onClick={() => {
+            setUnits(500);
+            setCost(10);
+            setReserve(50);
+          }}
+        >
+          Reset example ↺
+        </button>
       </div>
     </section>
   );

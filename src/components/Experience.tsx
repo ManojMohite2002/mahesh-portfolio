@@ -17,7 +17,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { data } from "../data/site.json";
-import "./career.css";
+
 
 const roles = [
   {
