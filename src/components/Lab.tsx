@@ -80,6 +80,7 @@ export default function Lab() {
             report, then exploring where AI can help me write and test the
             scripts in between.
           </p>
+          <a className="pill solid" href="https://suitemind-ai.maheshmohite6520.workers.dev/" target="_blank" rel="noreferrer">Launch SuiteMind AI <ArrowUpRight size={16} /></a>
           <a className="read" href={repo} target="_blank" rel="noreferrer">
             View my notes on GitHub <ArrowUpRight size={17} />
           </a>

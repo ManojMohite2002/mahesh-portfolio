@@ -17,6 +17,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          VITE_ASK_WORKER: ${{ vars.VITE_ASK_WORKER }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -1,3 +1,4 @@
+import Ask from "./chat/Ask";
 import { lazy, Suspense, useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { HashRouter, NavLink, Link, useLocation } from "react-router-dom";
@@ -206,6 +207,13 @@ function App() {
           <Link to="/contact">Contact ↗</Link>
         )}
       </footer>
+      <Ask
+        dark={dark}
+        changeTheme={(value) => {
+          toggle(value);
+          localStorage.theme = value ? "night" : "day";
+        }}
+      />
     </main>
   );
 }

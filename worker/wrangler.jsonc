@@ -1,0 +1,17 @@
+{
+  "name": "ask-mahesh-portfolio",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": { "PORTFOLIO_ORIGIN": "https://manojmohite2002.github.io" },
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    {
+      "name": "LIMIT",
+      "namespace_id": "74192",
+      "simple": { "limit": 8, "period": 60 },
+    },
+  ],
+}
