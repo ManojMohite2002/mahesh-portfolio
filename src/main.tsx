@@ -50,7 +50,7 @@ function App() {
         : slug === "journal"
           ? data.Journal
           : undefined,
-    detail =
+    detail = slug === "projects" && id === "suitemind" ? "SuiteMind AI" :
       id !== undefined && /^(0|[1-9]\d*)$/.test(id)
         ? entry?.[Number(id) + 2]?.[1]
         : undefined,

@@ -1,3 +1,4 @@
+import SuiteMindCase from "./SuiteMindCase";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
@@ -311,6 +312,7 @@ export default function Projects({ id }: { id?: string }) {
   const choice = params.get("type") || "All";
   const category = categories.includes(choice) ? choice : "All";
   const back = "/projects" + (category === "All" ? "" : "?type=" + category);
+  if (id === "suitemind") return <SuiteMindCase back={back}/>;
   if (id !== undefined) {
     const item = catalog.find((x) => String(x.i) === id);
     return item ? (
@@ -322,6 +324,7 @@ export default function Projects({ id }: { id?: string }) {
       </section>
     );
   }
+  const featured = category === "All" || category === "Personal";
   const visible = catalog.filter(
     (item) => category === "All" || item.type === category,
   );
@@ -348,9 +351,17 @@ export default function Projects({ id }: { id?: string }) {
           </button>
         ))}
         <span role="status">
-          {visible.length} {visible.length === 1 ? "project" : "projects"}
+          {visible.length + Number(featured)} {visible.length + Number(featured) === 1 ? "project" : "projects"}
         </span>
       </div>
+      {featured && <Link className="suiteFeature" to={"/projects/suitemind"+(category==="Personal"?"?type=Personal":"")}>
+        <div><small>Featured project · NetSuite + AI</small>
+          <h2>SuiteMind AI</h2>
+          <p>Learn NetSuite, ask technical questions and check SuiteScript in one workspace.</p>
+          <strong>Read the case study <ArrowRight size={18}/></strong>
+        </div>
+        <img src="suite-Learning.webp" alt="SuiteMind learning dashboard"/>
+      </Link>}
       <div className="workGrid">
         {visible.map((item) => (
           <Link
