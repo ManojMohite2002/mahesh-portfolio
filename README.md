@@ -13,6 +13,8 @@ npm ci
 npm run dev
 ```
 
+Open http://localhost:5173/ for development. The production preview runs at http://localhost:4173/. Both commands stop if their assigned port is busy.
+
 Stop the development server before checking the production build.
 
 ```sh

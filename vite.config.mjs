@@ -21,4 +21,9 @@ const api = {
   configureServer: attach,
   configurePreviewServer: attach,
 };
-export default { base: "./", plugins: [react(), tailwind(), api] };
+export default {
+  base: "./",
+  plugins: [react(), tailwind(), api],
+  server: { port: 5173, strictPort: true },
+  preview: { port: 4173, strictPort: true },
+};
